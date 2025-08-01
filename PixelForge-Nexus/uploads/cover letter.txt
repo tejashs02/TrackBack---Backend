@@ -1,0 +1,18 @@
+Tejas Shende
+tejashshende7@gmail.com
+Phone: 9764458449
+Nagpur, India
+Date: July 25, 2025
+
+Dear Hiring Manager,
+
+I am writing to apply for the Java Developer position at your company. I am a recent B.Tech graduate from Rashtrasant Tukadoji Maharaj Nagpur University, enthusiastic about using my skills to contribute to a dynamic development team.
+
+During my studies, I built several full-stack web applications using Java, Spring Boot, MySQL, and related technologies. My hands-on experience includes developing RESTful APIs, working with MVC architecture, and using tools like Git and Postman for efficient development and testing. I have a strong foundation in Core Java, OOP concepts, and database management, with projects such as a Lost and Found Portal and an Online Electronic Store that demonstrate my ability to deliver functional and user-friendly solutions.
+
+I am eager to learn, quick to adapt, and always committed to producing quality work. My leadership, problem-solving skills, and keen interest in backend and full-stack development make me a great fit for your team. I look forward to the opportunity to grow and contribute to your organization as a Java Developer.
+
+Thank you for considering my application. I am available for an interview at your convenience and look forward to discussing how I can contribute to your company.
+
+Best regards,
+Tejas Shende
