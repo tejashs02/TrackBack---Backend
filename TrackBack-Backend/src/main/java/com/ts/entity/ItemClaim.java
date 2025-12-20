@@ -39,7 +39,7 @@ public class ItemClaim {
     @Column(nullable = false)
     private int fraudScore = 0;
 
-    /* Admin / ORG remarks */
+    /* Admin / ORG remarks *///work 
     @Column(length = 500)
     private String reviewComment;
 
