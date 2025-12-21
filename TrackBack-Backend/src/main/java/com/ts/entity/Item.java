@@ -3,28 +3,50 @@ package com.ts.entity;
 import java.time.LocalDateTime;
 
 import jakarta.persistence.*;
-import lombok.Data;
-import lombok.NoArgsConstructor;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
+import lombok.*;
 
+/**
+ * Item Entity
+ * Represents a LOST or FOUND item reported by a user
+ */
 @Entity
 @Table(name = "items")
-@Data
+@Getter
+@Setter
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
 public class Item {
 
+    /* =========================
+       PRIMARY KEY
+       ========================= */
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    /* LOST or FOUND */
+    /* =========================
+       ITEM TYPE
+       LOST  -> user lost an item
+       FOUND -> user found an item
+       ========================= */
     @Enumerated(EnumType.STRING)
     @Column(name = "item_type", nullable = false, length = 10)
     private ItemType itemType;
 
+    /* =========================
+       ITEM STATUS (Lifecycle)
+       ACTIVE   -> item visible & open
+       CLAIMED  -> someone has claimed it
+       RESOLVED -> claim verified & closed
+       ========================= */
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 15)
+    private ItemStatus status;
+
+    /* =========================
+       BASIC ITEM DETAILS
+       ========================= */
     @Column(nullable = false, length = 100)
     private String title;
 
@@ -37,32 +59,33 @@ public class Item {
     @Column(length = 100)
     private String location;
 
-    /* Date when item was lost/found */
+    /* Date when item was actually lost or found */
     private LocalDateTime incidentDate;
 
-    /* Item owner (Lost user OR Found reporter) */
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "user_id", nullable = false)
+    /* =========================
+       ITEM OWNER
+       Lost item owner OR Found item reporter
+       Linked with User entity
+       ========================= */
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "user_id")
     private User user;
 
-    /* Visibility control for security */
-    @Column(nullable = false)
-    private boolean active = true;
-
-    /* Marked true only after claim approved */
-    @Column(nullable = false)
-    private boolean resolved = false;
-
-    @Column(updatable = false)
+    /* =========================
+       AUDIT FIELDS
+       ========================= */
+    @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
     private LocalDateTime updatedAt;
 
-    /* Lifecycle hooks */
+    /* =========================
+       LIFECYCLE HOOKS
+       ========================= */
     @PrePersist
     protected void onCreate() {
         this.createdAt = LocalDateTime.now();
-        this.updatedAt = this.createdAt;
+        this.status = ItemStatus.ACTIVE; // default business state
     }
 
     @PreUpdate
@@ -70,10 +93,18 @@ public class Item {
         this.updatedAt = LocalDateTime.now();
     }
 
-    /* Enum */
+    /* =========================
+       ENUMS
+       ========================= */
+
     public enum ItemType {
         LOST,
         FOUND
     }
-    
+
+    public enum ItemStatus {
+        ACTIVE,
+        CLAIMED,
+        RESOLVED
+    }
 }
