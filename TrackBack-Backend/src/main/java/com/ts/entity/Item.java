@@ -30,7 +30,7 @@ public class Item {
 
     @Column(length = 500)
     private String description;
- int x;
+
     @Column(length = 100)
     private String category;
 
